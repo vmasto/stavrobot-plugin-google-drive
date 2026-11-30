@@ -255,7 +255,7 @@ def test_upload_text_converts_markdown_to_a_doc(fake):
 
 def test_upload_file_and_replace(fake, tmp_path):
     upload_routes(fake, "POST", "files")
-    # The plugin-runner puts input files in OUTPUT_DIR, so the tool must remove them.
+    # Older plugin-runners put input files in OUTPUT_DIR, so the tool must remove them.
     gd.OUTPUT_DIR.mkdir()
     source = gd.OUTPUT_DIR / "photo.jpg"
     source.write_bytes(b"jpg")
